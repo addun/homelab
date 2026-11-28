@@ -30,6 +30,8 @@ services:
     ports:
       - "8555:8555/tcp"
       - "8555:8555/udp"
+      # API only on loopback, so HA (host network) can reach it without DNS/Caddy.
+      - "127.0.0.1:1984:1984/tcp"
     environment:
       - TAPO_CLOUD_PASSWORD=${TAPO_CLOUD_PASSWORD}
     volumes:
