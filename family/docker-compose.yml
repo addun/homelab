@@ -1,0 +1,46 @@
+services:
+  gramps:
+    image: ghcr.io/gramps-project/grampsweb:26.11.3
+    container_name: gramps
+    restart: unless-stopped
+    env_file: .env
+    depends_on:
+      - gramps-redis
+    volumes: &volumes
+      - ./gramps/users:/app/users
+      - ./gramps/index:/app/indexdir
+      - ./gramps/thumb_cache:/app/thumbnail_cache
+      - ./gramps/cache:/app/cache
+      - ./gramps/secret:/app/secret
+      - ./gramps/db:/root/.gramps/grampsdb
+      - ./gramps/media:/app/media
+      - ./gramps/tmp:/tmp
+    networks:
+      - gramps
+      - reverse-proxy
+
+  gramps-celery:
+    image: ghcr.io/gramps-project/grampsweb:26.11.3
+    container_name: gramps-celery
+    restart: unless-stopped
+    env_file: .env
+    volumes: *volumes
+    depends_on:
+      - gramps
+      - gramps-redis
+    command: celery -A gramps_webapi.celery worker --loglevel=INFO --concurrency=2
+    networks:
+      - gramps
+
+  gramps-redis:
+    image: docker.io/valkey/valkey:8-alpine
+    container_name: gramps-redis
+    restart: unless-stopped
+    networks:
+      - gramps
+
+networks:
+  gramps:
+  reverse-proxy:
+    name: reverse-proxy
+    external: true
