@@ -8,12 +8,65 @@ services:
     environment:
       - TRUST_PROXY=true
     volumes:
-      - "./pingvin-share-x/data:/opt/app/backend/data:rw,z"
+      - "/mnt/storage/share/pingvin:/opt/app/backend/data:rw,z"
       - "./pingvin-share-x/images:/opt/app/frontend/public/img:rw,z"
       - "./pingvin-share-x/config.yaml:/opt/app/config.yaml"
     networks:
       - reverse-proxy
 
+  torrents:
+    image: lscr.io/linuxserver/wireguard:latest
+    container_name: torrents-wireguard-client
+    cap_add:
+      - NET_ADMIN
+      - SYS_MODULE
+    sysctls:
+      - net.ipv4.conf.all.src_valid_mark=1
+      - net.ipv4.ip_forward=1
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/Warsaw
+    volumes:
+      - ./torrents/wireguard/config:/config
+      - /lib/modules:/lib/modules
+    restart: unless-stopped
+    networks:
+      - torrents
+      - reverse-proxy
+
+  transmission:
+    image: lscr.io/linuxserver/transmission:4.1.4
+    container_name: torrents-transmission
+    network_mode: "service:torrents"
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Etc/UTC
+      - UMASK=002
+    volumes:
+      - ./torrents/transmission/config:/config
+      - /mnt/storage/share/torrents:/downloads
+    restart: unless-stopped
+
+  samba:
+    image: dockurr/samba:latest
+    container_name: share-samba
+    environment:
+      - TZ=Europe/Warsaw
+      - NAME=share
+      - UID=1000
+      - GID=1000
+    volumes:
+      - ./samba/smb.conf:/etc/samba/smb.conf:ro
+      - /mnt/storage/share:/storage
+    ports:
+      - "445:445"
+    restart: unless-stopped
+
 networks:
+  torrents:
+    driver: bridge
   reverse-proxy:
     name: reverse-proxy
+    external: true

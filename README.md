@@ -22,13 +22,13 @@ Infrastructure-as-code for my home server: a collection of Docker Compose stacks
 
 ## Services
 
-| Category            | Services                                                                                        |
-| ------------------- | ----------------------------------------------------------------------------------------------- |
-| Media               | Jellyfin, Radarr, Sonarr, Prowlarr, FlareSolverr, Seerr, Huntarr, Transmission (over WireGuard) |
-| Photos              | Immich                                                                                          |
-| Smart Home          | Home Assistant, Zigbee2MQTT, ESPHome, ebusd (boiler/heating bus), go2rtc (camera streams)       |
-| Networking/Security | Caddy, Authelia, CrowdSec, AdGuard Home                                                         |
-| Monitoring          | Prometheus, Grafana, Loki, Alloy, Uptime Kuma, Beszel                                           |
-| Ops                 | Portainer, WUD                                                                                  |
-| Dashboard           | Homepage                                                                                        |
-| Misc                | Postfix relay (email), Netflix household auto-validator                                         |
+| Category            | Services                                                                                         |
+| ------------------- | ------------------------------------------------------------------------------------------------ |
+| Media               | Jellyfin, Radarr, Sonarr, Prowlarr, FlareSolverr, Seerr, Huntarr, Transmission (over WireGuard); |
+| Photos              | Immich                                                                                           |
+| Smart Home          | Home Assistant, Zigbee2MQTT, ESPHome, ebusd (boiler/heating bus), go2rtc (camera streams)        |
+| Networking/Security | Caddy, Authelia, CrowdSec, AdGuard Home                                                          |
+| Monitoring          | Prometheus, Grafana, Loki, Alloy, Uptime Kuma, Beszel                                            |
+| Ops                 | Portainer, WUD                                                                                   |
+| Dashboard           | Homepage                                                                                         |
+| Misc                | Postfix relay (email), inbound mailbox (SMTP via VPS), Netflix household auto-validator          |
