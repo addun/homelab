@@ -4,3 +4,4 @@ mosquitto
 zigbee2mqtt/data
 esphome/config
 go2rtc
+frigate
