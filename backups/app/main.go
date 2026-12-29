@@ -1,6 +1,6 @@
 // Daily restic backup of the homelab: the whole apps tree into a deduplicated,
-// encrypted restic repository, with retention and a [OK]/[FAILED] e-mail after
-// every run (so you also notice if the service dies).
+// encrypted restic repository, with retention and a [FAILED] e-mail on errors
+// only (success is silent, see the container logs).
 //
 // The Immich database is not dumped here: Immich writes its own daily dump to
 // immich/library/backups (04:00 local), so RUN_AT must stay after that.
@@ -166,7 +166,6 @@ func runBackup() {
 
 	dur := time.Since(start).Truncate(time.Second)
 	log.Printf("Backup finished in %s", dur)
-	sendMail("[OK] Homelab backup "+day, fmt.Sprintf("Homelab backup completed successfully.\nDuration: %s\n\n%s", dur, report.String()))
 }
 
 // ensureRepo initialises the restic repository on first run.

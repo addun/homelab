@@ -1,6 +1,6 @@
 // Restore drill: proves the newest snapshot can really be restored, by restoring
 // it into a scratch directory and sanity-checking the result, then mailing
-// [OK]/[FAILED]. Uses the same repository and password as the backup itself, so
+// [FAILED] on errors only. Uses the same repository and password as the backup itself, so
 // it does not replace keeping RESTIC_PASSWORD somewhere outside this server.
 //
 // immich/library (photos, ~90% of the data) is not restored; only its backups/
@@ -82,7 +82,6 @@ func runDrill() {
 	cleanRestoreDir()
 	dur := time.Since(start).Truncate(time.Second)
 	log.Printf("Restore drill finished in %s", dur)
-	sendMail("[OK] Homelab restore drill "+day, fmt.Sprintf("Restore drill completed successfully.\nDuration: %s\n\n%s", dur, report.String()))
 }
 
 func cleanRestoreDir() {
