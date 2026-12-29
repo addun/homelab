@@ -39,6 +39,7 @@ services:
       - ./caddy/conf:/etc/caddy
       - ./caddy/logs:/var/log/caddy
       - ./caddy/data:/data
+      - ./caddy/run:/run/caddy
     depends_on:
       - wireguard
       - crowdsec
@@ -46,6 +47,29 @@ services:
       - .env
     security_opt:
       - no-new-privileges=true
+
+  caddy-switch:
+    container_name: caddy-switch
+    build: ./caddy-switch/repo
+    restart: unless-stopped
+    user: 1000:1000
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges=true
+    environment:
+      - CSW_CONF=/etc/caddy
+      - CSW_ADMIN_SOCKET=/run/caddy/admin.sock
+      - CSW_ADMIN_GROUP=admins
+      - CSW_PROTECTED=auth,admin
+      - CSW_TRUSTED_PROXIES=172.16.0.0/12
+    volumes:
+      - ./caddy/conf:/etc/caddy
+      - ./caddy/run:/run/caddy
+      - ./caddy-switch/data:/data
+    networks:
+      - reverse-proxy
 
   crowdsec:
     image: crowdsecurity/crowdsec:v1.8.2
